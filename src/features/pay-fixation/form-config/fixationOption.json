@@ -1,0 +1,9 @@
+[
+  { "name": "fixationOption", "label": "Pay Fixation Option", "type": "radio-group", "radioVariant": "cards", "orientation": "horizontal", "gridColumn": 12,
+    "options": [
+      { "label": "From Date of Joining — Pay fixed on 01-07-2025 in the promotional level.", "value": "doj" },
+      { "label": "From Date of Next Increment — Pay re-fixed after your increment in the lower post. Personal pay till then.", "value": "dni" }
+    ],
+    "helpText": "Option must be exercised within one month of joining and is final.",
+    "validation": { "required": true, "message": "Select an option" } }
+]

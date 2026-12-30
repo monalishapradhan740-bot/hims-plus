@@ -1,0 +1,668 @@
+@import "tailwindcss";
+
+/* Follow the in-app theme toggle (ThemeContext adds .dark on <html>) instead of the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    /* Fonts */
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Outfit", "Inter", ui-sans-serif, sans-serif;
+
+    /* Extra-small text size used across screens */
+    --text-2xs: 0.75rem;
+    --text-2xs--line-height: 1.1rem;
+
+    /* Base Colors - Linked to CSS Variables */
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    /* buttons colors */
+    --color-primary: var(--primary);
+    --color-primary-hover: var(--primary-hover);
+
+    /* Brand red scale (for utilities like bg-primary-600 / text-primary-700) */
+    --color-primary-50: #FEF2F3;
+    --color-primary-100: #FDE3E6;
+    --color-primary-200: #FBC9CF;
+    --color-primary-300: #F69EA9;
+    --color-primary-400: #EE6676;
+    --color-primary-500: #DF3447;
+    --color-primary-600: #C8102E;
+    --color-primary-700: #A80D26;
+    --color-primary-800: #8C0F24;
+    --color-primary-900: #770F22;
+    --color-primary-950: #43040F;
+    --color-secondary: var(--secondary);
+    --color-success: var(--success);
+    --color-danger: var(--danger);
+    --color-warning: var(--warning);
+
+    /* Header Specific */
+    --color-header-bg: var(--header-bg);
+    --color-header-text: var(--header-text);
+    --color-header-border: var(--header-border);
+    --color-header-avatar: var(--header-avatar);
+
+    /* Action Buttons Colors */
+    --color-action-primary-bg: var(--action-primary-bg);
+    --color-action-primary-text: var(--action-primary-text);
+    --color-action-success-bg: var(--action-success-bg);
+    --color-action-success-text: var(--action-success-text);
+    --color-action-danger-bg: var(--action-danger-bg);
+    --color-action-danger-text: var(--action-danger-text);
+    --color-action-warning-bg: var(--action-warning-bg);
+    --color-action-warning-text: var(--action-warning-text);
+    --color-action-info-bg: var(--action-info-bg);
+    --color-action-info-text: var(--action-info-text);
+
+    /* Sidebar Specific */
+    --color-sidebar-bg: var(--sidebar-bg);
+    --color-sidebar-header: var(--sidebar-header);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-hover: var(--sidebar-hover);
+    --color-surface-hover: var(--surface-hover);
+    --color-sidebar-active: var(--sidebar-active);
+    --color-sidebar-text: var(--sidebar-text);
+    --color-sidebar-text-muted: var(--sidebar-text-muted);
+
+    /* Table Specific */
+    --color-table-border: var(--table-border);
+    --color-table-header-bg: var(--table-header-bg);
+    --color-table-header-text: var(--table-header-text);
+    --color-table-row-hover: var(--table-row-hover);
+    --color-table-row-striped: var(--table-row-striped);
+
+    /* Tabs Specific */
+    --color-tab-bg: var(--tab-bg);
+    --color-tab-active: var(--tab-active);
+    --color-tab-text-active: var(--tab-text-active);
+    --color-tab-text-inactive: var(--tab-text-inactive);
+
+    /* Card Specific */
+    --color-card-bg: var(--card-bg);
+    --color-card-border: var(--card-border);
+    --color-card-text: var(--card-text);
+    --color-card-header-bg: var(--card-header-bg);
+    --color-card-header-text: var(--card-header-text);
+    --color-card-header-border: var(--card-header-border);
+    --color-card-icon-bg: var(--card-icon-bg);
+    --color-card-icon-color: var(--card-icon-color);
+
+    /* Form Specific */
+    --color-input-bg: var(--input-bg);
+    --color-input-border: var(--input-border);
+    --color-input-text: var(--input-text);
+
+    /* Modal Specific */
+    --color-modal-header: var(--modal-header);
+    --color-modal-footer: var(--modal-footer);
+}
+
+/* =====================================================================
+   RED CROSS THEME — LIGHT
+   Change colours here only; every component reads these tokens.
+   ===================================================================== */
+:root {
+    --background: #F7F5F5;
+    --foreground: #1A1D23;
+    --muted: #667085;
+    --muted-foreground: #98A2B3;
+
+    /* Brand */
+    --primary: #C8102E;
+    --primary-hover: #A80D26;
+    --btn-primary-bg: linear-gradient(135deg, #DA1B30 0%, #B00E26 100%);
+    --secondary: #667085;
+    --success: #16A34A;
+    --danger: #DC2626;
+    --warning: #F59E0B;
+
+    /* Form */
+    --input-bg: #ffffff;
+    --input-border: #E4E7EC;
+    --input-text: #1A1D23;
+
+    /* Hover tint for light surfaces (header, menus, buttons) */
+    --surface-hover: #FDF0F1;
+
+    /* Sidebar — image + overlay (image set in config/brand.ts) */
+    --sidebar-bg: #8E0B1C;
+    --sidebar-overlay: linear-gradient(180deg, rgba(20, 2, 5, 0.12) 0%, rgba(20, 2, 5, 0) 30%);
+    --sidebar-header: transparent;
+    --sidebar-border: rgba(255, 255, 255, 0.12);
+    --sidebar-hover: rgba(255, 255, 255, 0.08);
+    --sidebar-active: #ffffff;
+    --sidebar-text: #ffffff;
+    --sidebar-text-muted: rgba(255, 255, 255, 0.80);
+    --sidebar-footer: rgba(255, 255, 255, 0.10);
+
+    /* Header */
+    --header-bg: #ffffff;
+    --header-text: #1A1D23;
+    --header-border: #F0E5E6;
+    --header-avatar: #C8102E;
+
+    /* Card / section headings */
+    --card-bg: #ffffff;
+    --card-border: #EFE7E8;
+    --card-text: #344054;
+    --card-header-bg: linear-gradient(90deg, #FDECEE 0%, #FFF6F7 45%, #FFFFFF 100%);
+    --card-header-text: #1A1D23;
+    --card-header-border: #F5DDE0;
+    --card-icon-bg: linear-gradient(135deg, #E3262F 0%, #B5121B 100%);
+    --card-icon-color: #ffffff;
+
+    /* Action (icon) buttons */
+    --action-primary-bg: #FDECEE;
+    --action-primary-text: #C8102E;
+    --action-success-bg: #DCFCE7;
+    --action-success-text: #15803D;
+    --action-danger-bg: #FEE2E2;
+    --action-danger-text: #DC2626;
+    --action-warning-bg: #FEF3C7;
+    --action-warning-text: #B45309;
+    --action-info-bg: #F2F4F7;
+    --action-info-text: #475467;
+
+    /* Table */
+    --table-border: #EFE7E8;
+    --table-header-bg: #FBF2F3;
+    --table-header-text: #1A1D23;
+    --table-row-hover: #FFF5F6;
+    --table-row-striped: #FCFAFA;
+
+    /* Tabs */
+    --tab-bg: #F7EFF0;
+    --tab-active: #ffffff;
+    --tab-text-active: #C8102E;
+    --tab-text-inactive: #667085;
+
+    /* Modal */
+    --modal-header: linear-gradient(135deg, #DA1B30 0%, #A80D26 100%);
+    --modal-footer: #FBF8F8;
+}
+
+/* =====================================================================
+   RED CROSS THEME — DARK
+   ===================================================================== */
+.dark {
+    color-scheme: dark;
+
+    --background: #0F1115;
+    --foreground: #F2F4F7;
+    --muted: #98A2B3;
+    --muted-foreground: #667085;
+
+    --primary: #E5384A;
+    --primary-hover: #F05262;
+    --btn-primary-bg: linear-gradient(135deg, #E5384A 0%, #B5121B 100%);
+
+    --input-bg: #13161B;
+    --input-border: #2F3540;
+    --input-text: #F2F4F7;
+
+    --surface-hover: rgba(229, 56, 74, 0.12);
+
+    --sidebar-bg: #3A0610;
+    --sidebar-overlay: linear-gradient(180deg, rgba(10, 4, 6, 0.78) 0%, rgba(20, 5, 9, 0.62) 45%, rgba(8, 3, 5, 0.82) 100%);
+    --sidebar-active: #F2F4F7;
+
+    --header-bg: #15181E;
+    --header-text: #F2F4F7;
+    --header-border: #252A33;
+
+    --card-bg: #181B21;
+    --card-border: #262A33;
+    --card-text: #E4E7EC;
+    --card-header-bg: linear-gradient(90deg, rgba(229, 56, 74, 0.16) 0%, rgba(229, 56, 74, 0.04) 50%, transparent 100%);
+    --card-header-text: #F2F4F7;
+    --card-header-border: #2E2A31;
+
+    --table-border: #262A33;
+    --table-header-bg: #1E2128;
+    --table-header-text: #F2F4F7;
+    --table-row-hover: rgba(229, 56, 74, 0.07);
+    --table-row-striped: #1B1E24;
+
+    --tab-bg: #1E2128;
+    --tab-active: #2A2F38;
+    --tab-text-active: #F87171;
+    --tab-text-inactive: #98A2B3;
+
+    --modal-footer: #1B1E24;
+
+    --action-primary-bg: rgba(229, 56, 74, 0.18);
+    --action-primary-text: #F87171;
+    --action-success-bg: rgba(22, 163, 74, 0.18);
+    --action-success-text: #4ADE80;
+    --action-danger-bg: rgba(220, 38, 38, 0.18);
+    --action-danger-text: #F87171;
+    --action-warning-bg: rgba(202, 138, 4, 0.18);
+    --action-warning-text: #FACC15;
+    --action-info-bg: rgba(152, 162, 179, 0.15);
+    --action-info-text: #CBD5E1;
+}
+
+/* =====================================================================
+   BASE
+   ===================================================================== */
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        @apply bg-background text-foreground font-sans transition-colors duration-300;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: var(--font-heading);
+        letter-spacing: -0.01em;
+    }
+
+    ::selection {
+        background: color-mix(in srgb, var(--primary) 18%, transparent);
+    }
+}
+
+/* =====================================================================
+   SURFACES (gradients can't be expressed as Tailwind bg-color utilities)
+   ===================================================================== */
+.bg-sidebar-active,
+.btn-primary-surface {
+    background: var(--btn-primary-bg);
+}
+
+.bg-sidebar-active {
+    background: var(--sidebar-active);
+}
+
+.card-header-surface,
+.bg-card-header-bg {
+    background: var(--card-header-bg);
+}
+
+.card-icon-tile,
+.bg-card-icon-bg {
+    background: var(--card-icon-bg);
+}
+
+.modal-header-surface,
+.bg-modal-header {
+    background: var(--modal-header);
+}
+
+.avatar-gradient {
+    background: var(--btn-primary-bg);
+}
+
+.sidebar-footer-card {
+    background: var(--sidebar-footer);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(6px);
+}
+
+/* Sidebar background: overlay on top of the configured image */
+.app-sidebar {
+    background-color: var(--sidebar-bg);
+    background-image: var(--sidebar-overlay), var(--sidebar-image, none);
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+/* Bottom illustration of the sidebar */
+.sidebar-scene {
+    background-repeat: no-repeat;
+    background-position: 38% bottom;
+    background-size: auto 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 38%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 38%);
+}
+
+/* Header decoration */
+.app-header {
+    position: relative;
+}
+
+.app-header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, #8E0B1C 0%, #E3262F 35%, #FF7A7A 60%, #E3262F 80%, #8E0B1C 100%);
+}
+
+.header-pattern {
+    background-image:
+        radial-gradient(ellipse 420px 120px at 100% 0%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M16 12h4v4h4v4h-4v4h-4v-4h-4v-4h4z' fill='%23C8102E' fill-opacity='0.05'/%3E%3C/svg%3E");
+    background-repeat: no-repeat, repeat;
+    -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 35%, #000 100%);
+}
+
+@keyframes pulseDot {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 7px rgba(255, 255, 255, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    }
+}
+
+.pulse-dot {
+    animation: pulseDot 1.8s infinite;
+}
+
+.dark .sidebar-logo {
+    filter: brightness(0) invert(1);
+}
+
+/* =====================================================================
+   SCROLLBARS
+   ===================================================================== */
+.sidebar-scroll,
+.app-main {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.sidebar-scroll:hover,
+.app-main:hover {
+    scrollbar-color: color-mix(in srgb, var(--muted) 35%, transparent) transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar,
+.app-main::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-scroll:hover::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb,
+.app-main::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 999px;
+}
+
+.sidebar-scroll:hover::-webkit-scrollbar-thumb,
+.app-main:hover::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--muted) 35%, transparent);
+}
+
+/* =====================================================================
+   ANIMATIONS
+   ===================================================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.18s ease-out;
+}
+
+.animate-modalIn {
+    animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .animate-fadeIn,
+    .animate-modalIn {
+        animation: none;
+    }
+}
+
+/* =====================================================================
+   FORM CONTROLS
+   ===================================================================== */
+.dark input[type="date"],
+.dark input[type="datetime-local"],
+.dark input[type="time"] {
+    color-scheme: dark;
+    border: 1px solid var(--input-border);
+    background-color: var(--input-bg);
+    color: var(--input-text);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--primary);
+}
+
+/* Keep autofilled login fields white instead of the browser's blue/yellow tint */
+.login-input:-webkit-autofill,
+.login-input:-webkit-autofill:hover,
+.login-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+    -webkit-text-fill-color: #1B2B5E;
+    caret-color: #1B2B5E;
+    transition: background-color 9999s ease-out 0s;
+}
+
+/* =====================================================================
+   PUBLIC PORTAL
+   ===================================================================== */
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-track {
+    display: inline-flex;
+    width: max-content;
+    animation: marquee 45s linear infinite;
+}
+
+.marquee-track:hover {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+    }
+}
+
+/* Typography for CMS-authored page content */
+.cms-content {
+    line-height: 1.75;
+    font-size: 15px;
+    color: inherit;
+}
+
+.cms-content h1 {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem;
+}
+
+.cms-content h2 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 1.75rem 0 0.6rem;
+    padding-left: 0.75rem;
+    border-left: 4px solid #C8102E;
+}
+
+.cms-content h3,
+.cms-content h4 {
+    font-weight: 600;
+    margin: 1.25rem 0 0.5rem;
+}
+
+.cms-content p {
+    margin: 0 0 0.9rem;
+}
+
+.cms-content ul,
+.cms-content ol {
+    margin: 0 0 1rem 1.25rem;
+}
+
+.cms-content ul {
+    list-style: disc;
+}
+
+.cms-content ol {
+    list-style: decimal;
+}
+
+.cms-content li {
+    margin: 0.35rem 0;
+}
+
+.cms-content a {
+    color: #C8102E;
+    text-decoration: underline;
+}
+
+.cms-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 14px;
+}
+
+.cms-content th,
+.cms-content td {
+    border: 1px solid #E5E7EB;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+}
+
+.cms-content th {
+    background: #FBF2F3;
+}
+
+.cms-content img {
+    max-width: 100%;
+    border-radius: 12px;
+}
+
+/* Landing hero: one entrance moment on load */
+@keyframes portalRise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes portalEmblem {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.portal-rise {
+    animation: portalRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.portal-emblem {
+    animation: portalEmblem 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .portal-rise,
+    .portal-emblem {
+        animation: none;
+    }
+}
+
+/* Public portal accessibility: text size and high contrast */
+.portal-zoom-110 {
+    zoom: 1.1;
+}
+
+.portal-zoom-125 {
+    zoom: 1.25;
+}
+
+.portal-hc {
+    filter: invert(1) hue-rotate(180deg) contrast(1.15);
+}
+
+.portal-hc img,
+.portal-hc video,
+.portal-hc [style*="background-image"] {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* CMS page body: the page title is already shown in the section banner */
+.cms-page > h1:first-child {
+    display: none;
+}

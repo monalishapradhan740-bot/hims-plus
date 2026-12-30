@@ -1,0 +1,6 @@
+[
+  { "name": "undertaking", "label": "I undertake that any excess payment due to incorrect fixation will be refunded by me (Fifth Schedule).", "type": "checkbox", "gridColumn": 12,
+    "validation": { "required": true, "message": "Undertaking is required" } },
+  { "name": "confirm", "label": "I confirm the details above are correct.", "type": "checkbox", "gridColumn": 12,
+    "validation": { "required": true, "message": "Confirmation is required" } }
+]

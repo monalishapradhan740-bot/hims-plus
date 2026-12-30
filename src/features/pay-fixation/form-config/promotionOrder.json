@@ -1,0 +1,5 @@
+[
+  { "name": "promotionOrder", "label": "Promotion Order", "type": "select", "placeholder": "-- Select --", "gridColumn": 12, "disabled": true,
+    "options": [{ "label": "HE-PR/2348 dated 01-07-2025 — Asst. Prof. L1 → L2", "value": "HE-PR/2348" }],
+    "validation": { "required": true, "message": "Promotion order is required" } }
+]

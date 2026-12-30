@@ -1,0 +1,3 @@
+[
+  { "name": "remarks", "label": "Your Remarks", "type": "textarea", "rows": 3, "gridColumn": 12, "helpText": "Remarks are required when returning an application." }
+]
