@@ -2,6 +2,6 @@
   { "name": "search", "label": "Application No", "type": "text", "gridColumn": 6 },
   { "name": "college", "label": "College", "type": "select", "placeholder": "All Colleges", "gridColumn": 3,
     "options": [{ "label": "Rama Devi Govt. College", "value": "Rama Devi Govt. College" }, { "label": "BJB Autonomous College", "value": "BJB Autonomous College" }, { "label": "SCS College, Puri", "value": "SCS College, Puri" }] },
-  { "name": "type", "label": "Type", "type": "select", "placeholder": "All Types", "gridColumn": 3,
-    "options": [{ "label": "Promotion", "value": "Promotion" }, { "label": "CAS", "value": "CAS" }, { "label": "MACP", "value": "MACP" }] }
+  { "name": "category", "label": "Category", "type": "select", "placeholder": "All Categories", "gridColumn": 3,
+    "options": [{ "label": "Teaching", "value": "Teaching" }, { "label": "Non Teaching", "value": "Non-Teaching" }] }
 ]

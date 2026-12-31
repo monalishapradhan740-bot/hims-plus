@@ -33,7 +33,7 @@ const PendingInbox = () => {
             const q = (filters.search ?? "").toLowerCase();
             roleApps = roleApps.filter((a) => !q || a.no.toLowerCase().includes(q) || a.staff.toLowerCase().includes(q))
                 .filter((a) => !filters.college || a.college === filters.college)
-                .filter((a) => !filters.type || a.type === filters.type);
+                .filter((a) => !filters.category || (a.staffCategory ?? "Teaching") === filters.category);
         }
         return roleApps;
     }, [stage, role, tab, currentApps, filters]);

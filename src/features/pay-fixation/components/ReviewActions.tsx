@@ -117,7 +117,7 @@ export const ReviewActions = ({
       </label>
       <div className="flex min-h-11 items-center rounded border border-[#d9bda1] bg-white px-2">
         {additionalDocument ? (
-          <div className="flex w-full items-center gap-2 text-sm">
+          <div className="flex w-full items-center gap-2 text-xs">
             <FileText size={15} className="shrink-0 text-slate-500" />
             <span
               className="min-w-0 flex-1 truncate"
@@ -171,7 +171,7 @@ export const ReviewActions = ({
             id="review-upload-document"
             type="file"
             accept="application/pdf,.pdf"
-            className="w-full min-w-0 text-sm file:mr-2 file:rounded file:border-0 file:bg-[#073b70] file:px-3 file:py-1 file:font-semibold file:text-white"
+            className="w-full min-w-0 text-xs file:mr-2 file:rounded file:border-0 file:bg-[#073b70] file:px-2 file:py-1 file:text-xs file:font-semibold file:text-white"
             onChange={(event) => handleUpload(event.target.files?.[0] ?? null)}
           />
         )}
@@ -307,7 +307,7 @@ export const ReviewActions = ({
             <h3 className="mb-2 mt-1 text-sm font-semibold text-gray-800">
               Upload Document
             </h3>
-            <div className="grid items-end gap-2 lg:grid-cols-3">
+            <div className="grid items-end gap-2 xl:grid-cols-3">
               {renderUploadField("Upload Document (Optional, Maximum 5 MB)")}
               {[
                 {
@@ -538,15 +538,15 @@ export const ReviewActions = ({
                 </>
               )}
               {role === PF_ROLES.principal || role === PF_ROLES.dept ? (
-            <div className="grid items-end gap-3 lg:grid-cols-6">
-                  <div className="min-w-0 lg:col-span-3">
+            <div className="grid items-end gap-3 xl:grid-cols-2">
+                  <div className="min-w-0">
                   {renderUploadField(
                     role === PF_ROLES.principal
                       ? "Principal Additional Document (optional PDF, max 5 MB)"
                       : "Department Upload Document (optional PDF, max 5 MB)",
                   )}
                   </div>
-                  <div className="min-w-0 lg:col-span-3">
+                  <div className="min-w-0">
                     <label className="mb-1 block text-sm font-medium text-gray-700">
                       {role === PF_ROLES.principal
                         ? "Your Remarks"

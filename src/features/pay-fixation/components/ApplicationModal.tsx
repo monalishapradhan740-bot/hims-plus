@@ -9,7 +9,6 @@ const DOCS = [
   { doc: "Service Book", file: "service_book.pdf" },
   { doc: "Physical Consent Form", file: "consent_form.pdf" },
   { doc: "Historical Pay Grade Details", file: "pay_grade_history.pdf" },
-  
 ];
 
 /** Sample download: real app would fetch the stored file from the server. */
@@ -114,11 +113,12 @@ export const ApplicationModal = ({
             )}
             <section>
               <h3 className="text-sm font-semibold mb-3">Documents</h3>
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
                 {DOCS.map((d) => {
                   const file =
                     app.documents?.[d.doc] ??
                     (d.doc === "Physical Consent Form" ? d.file : undefined);
+
                   return (
                     <article
                       key={d.doc}
@@ -126,13 +126,42 @@ export const ApplicationModal = ({
                       className="min-w-0 rounded-lg border border-gray-200 bg-white px-3 py-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        {file ? <>
-                          <span className="min-w-0 truncate text-xs text-gray-500" title={file}>{file}</span>
-                          <span className="flex shrink-0 gap-2">
-                            <IconAction icon={Eye} label={`View ${d.doc}`} tone="gray" onClick={() => setViewing({ ...d, file, required: "Yes", status: "Verified" })} />
-                            <IconAction icon={Download} label={`Download ${d.doc}`} tone="green" onClick={() => downloadDoc(file)} />
+                        {file ? (
+                          <>
+                            <span
+                              className="min-w-0 truncate text-[10px] text-gray-500"
+                              title={file}
+                            >
+                              {file}
+                            </span>
+
+                            <span className="flex shrink-0 gap-2">
+                              <IconAction
+                                icon={Eye}
+                                label={`View ${d.doc}`}
+                                tone="gray"
+                                onClick={() =>
+                                  setViewing({
+                                    ...d,
+                                    file,
+                                    required: "Yes",
+                                    status: "Verified",
+                                  })
+                                }
+                              />
+                              <IconAction
+                                icon={Download}
+                                label={`Download ${d.doc}`}
+                                tone="green"
+                                onClick={() => downloadDoc(file)}
+                              />
+                            </span>
+                          </>
+                        ) : (
+                          <span className="text-[10px] italic text-gray-400">
+                            Not uploaded
                           </span>
-                        </> : <span className="text-xs italic text-gray-400">Not uploaded</span>}
+                        )}
                       </div>
                     </article>
                   );

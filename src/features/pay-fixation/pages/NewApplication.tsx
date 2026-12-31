@@ -344,15 +344,15 @@ const NewApplication = () => {
         />
       </Section>
       <Section title="Document Details">
-        <p className="mb-3 text-sm text-gray-500">
+        <p className="mb-3 text-xs text-gray-500">
           Upload each required document as a PDF, up to 5 MB.
         </p>
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-4">
           {docs.map((doc) => (
             <div key={doc.doc} className="min-w-0">
               <label
                 htmlFor={`upload-${doc.doc}`}
-                className="mb-1 block text-sm font-medium"
+                className="mb-1 block text-xs font-medium"
               >
                 {doc.doc}
                 {doc.required && <span className="text-red-600"> *</span>}
@@ -361,7 +361,7 @@ const NewApplication = () => {
                 className={`flex min-h-11 items-center rounded border bg-white px-2 ${errors[`doc:${doc.doc}`] ? "border-red-400" : "border-[#d9bda1]"}`}
               >
                 {doc.file ? (
-                  <div className="flex w-full items-center gap-2 text-sm">
+                  <div className="flex w-full items-center gap-2 text-xs">
                     <FileText size={15} className="shrink-0 text-slate-500" />
                     <span
                       className="min-w-0 flex-1 truncate"
@@ -406,7 +406,7 @@ const NewApplication = () => {
                   type="file"
                   accept="application/pdf,.pdf"
                   disabled={confirmSubmit}
-                  className={`${doc.file ? "hidden" : "w-full min-w-0"} text-sm file:mr-2 file:rounded file:border-0 file:bg-[#073b70] file:px-3 file:py-1 file:font-semibold file:text-white disabled:opacity-50`}
+                  className={`${doc.file ? "hidden" : "w-full min-w-0"} text-xs file:mr-2 file:rounded file:border-0 file:bg-[#073b70] file:px-2 file:py-1 file:text-xs file:font-semibold file:text-white disabled:opacity-50`}
                   onChange={(e) => {
                     const file = e.target.files?.[0] ?? null;
                     if (file && file.size > 5 * 1024 * 1024) {
